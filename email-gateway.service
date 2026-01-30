@@ -1,0 +1,15 @@
+[Unit]
+Description=Email Gateway for Clawdbot
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/clawd/email-gateway
+Environment=PYTHONPATH=/root/clawd/email-gateway
+ExecStart=/usr/bin/python3 /root/clawd/email-gateway/email_poll.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
